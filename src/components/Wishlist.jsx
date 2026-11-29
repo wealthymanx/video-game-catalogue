@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { WishListContext } from './WishListContext.jsx';
+import { WishListContext } from '../Context/WishListContext.jsx';
 
 
 export default function Wishlist() {

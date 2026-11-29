@@ -8,6 +8,7 @@ import Library from "./Components/Library";
 import GameDetails from "./Components/GameDetails";
 import Layout from "./Components/Layout";
 import NoPageFound from "./Components/NoPageFound";
+import { WishlistProvider } from './Context/WishListContext';
 
  const router = createBrowserRouter([
    {path: "/",
@@ -24,7 +25,10 @@ import NoPageFound from "./Components/NoPageFound";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-   <RouterProvider router={router} />  
+   <WishlistProvider>
+      <RouterProvider router={router} />  
+   </WishlistProvider>
+   
 );
 
 // If you want to start measuring performance in your app, pass a function

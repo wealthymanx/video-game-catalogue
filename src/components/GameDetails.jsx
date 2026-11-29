@@ -31,7 +31,7 @@ export default function GameDetails(){
    }, [id]);
 
    if (loading) {
-    return <p>Loading data :D</p>
+    return <p>Loading data... </p>
    }
 
     return (
@@ -44,7 +44,7 @@ export default function GameDetails(){
     <div className="p-6 bg-gray-900">
        <h1 className="text-yellow-500 text-3xl font-bold">{gameData.name}</h1>
        <Rating name="half-rating" value={gameData.rating} precision={0.5} readOnly/>
-          <p className="text-yellow-300 text-sm">Stores: {gameData.stores?.map(s => s.store.name).join(', ')}</p>
+          <p className="text-gray-300 text-sm">Stores: {gameData.stores?.map(s => s.store.name).join(', ')}</p>
           <p className="text-yellow-300 text-sm">Genre: {gameData.genres?.map(genre => genre.name).join(', ')}</p> 
           <p className='text-yellow-300 text-sm'>Platforms: {gameData.platforms?.map(platform => platform.platform.name).join(', ')}</p>  
           <p className="text-yellow-300 text-sm">Playtime: {gameData.playtime} hours</p> 
