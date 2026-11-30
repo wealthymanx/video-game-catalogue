@@ -9,11 +9,11 @@ const GameDisplay = ({ games }) => {
     
    return (
   <div>
-    <div className="px-8 mb-4">
+    <div className="px-8 mb-4 pt-2">
       <select
         value={sortBy}
         onChange={(e) => setSortBy(e.target.value)}
-        className="px-4 py-2 text-yellow-600 bg-slate-950 rounded-lg border-4 border-yellow-600 focus:outline-none focus:border-yellow-600">
+        className="px-4 py-2 text-purple-600 bg-slate-950 rounded-lg border-2 border-purple-600 focus:outline-none focus:border-purple-600">
             <option value="default">Sort By</option>
             {SortOptions.map(option => (
                 <option key={option.value} value={option.value}>
