@@ -4,7 +4,7 @@ export const NavItems = [
     { name: 'Wishlist', href: '/wishlist', },
 ]
 export function navClasses (isActive) {
-    return isActive ? "block p-8 text-purple-900 text-center font-bold underline" : "block p-8 text-yellow-400 text-center"
+    return isActive ? "block p-6 text-cyan-300 bg-purple-900/50 text-center font-bold" : "block p-6 text-cyan-400 text-center"
 }
 
 export const SortOptions = [

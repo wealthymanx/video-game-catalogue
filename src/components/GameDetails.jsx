@@ -9,6 +9,7 @@ export default function GameDetails(){
 
    const [gameData, setGameData] = useState(passedGameData || null);
    const [loading, setLoading] = useState(!passedGameData);
+   const [expanded, setExpanded] = useState(false);
   
 
    useEffect(() => {
@@ -35,20 +36,28 @@ export default function GameDetails(){
    }
 
     return (
-         <div className="max-w-4xl mx-auto mt-8 rounded-lg border-4 border-yellow-600 overflow-hidden shadow-2xl">
+         <div className="max-w-4xl mx-auto mt-8 rounded-lg border-4 border-purple-600 overflow-hidden shadow-2xl">
     <img
       src={gameData.background_image}
       alt={gameData.name}
       className="w-full h-96 object-cover"
     />
     <div className="p-6 bg-gray-900">
-       <h1 className="text-yellow-500 text-3xl font-bold">{gameData.name}</h1>
+       <h1 className="text-purple-500 text-3xl font-bold">{gameData.name}</h1>
        <Rating name="half-rating" value={gameData.rating} precision={0.5} readOnly/>
-          <p className="text-gray-300 text-sm">Stores: {gameData.stores?.map(s => s.store.name).join(', ')}</p>
-          <p className="text-yellow-300 text-sm">Genre: {gameData.genres?.map(genre => genre.name).join(', ')}</p> 
-          <p className='text-yellow-300 text-sm'>Platforms: {gameData.platforms?.map(platform => platform.platform.name).join(', ')}</p>  
-          <p className="text-yellow-300 text-sm">Playtime: {gameData.playtime} hours</p> 
-          <p className="text-yellow-300 text-sm">{gameData.description_raw}</p>
+          <p className="text-cyan-400 text-sm pb-2">Stores: {gameData.stores?.map(s => s.store.name).join(', ')}</p>
+          <p className="text-cyan-400 text-sm pb-2">Genre: {gameData.genres?.map(genre => genre.name).join(', ')}</p> 
+          <p className='text-cyan-400 text-sm pb-2'>Platforms: {gameData.platforms?.map(platform => platform.platform.name).join(', ')}</p>  
+          <p className="text-cyan-400 text-sm pb-2">Playtime: {gameData.playtime} hours</p> 
+          <p className={`text-cyan-400 text-sm ${expanded ? '' : 'line-clamp-4'}`}>{gameData.description_raw}</p>
+          {gameData.description_raw && (
+            <button
+              className="text-purple-400 text-sm hover:underline pb-2"
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? 'Show less' : 'Read more'}
+            </button>
+          )}
       </div>
   </div>
 )}
