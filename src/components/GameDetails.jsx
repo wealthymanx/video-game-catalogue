@@ -1,9 +1,13 @@
 import { useParams, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { Rating } from '@mui/material'
+import { WishListContext } from '../Context/WishListContext.jsx';
+import { FaStar } from 'react-icons/fa';
+
 
 export default function GameDetails(){
    const { id } = useParams();
+   const { addToWishList } = useContext(WishListContext);
    const location = useLocation();
    const passedGameData = location.state?.gameData;
 
@@ -32,11 +36,11 @@ export default function GameDetails(){
    }, [id]);
 
    if (loading) {
-    return <p>Loading data... </p>
+    return <p>Loading data </p>
    }
 
     return (
-         <div className="max-w-4xl mx-auto mt-8 rounded-lg border-4 border-purple-600 overflow-hidden shadow-2xl">
+  <div className="max-w-4xl mx-auto mt-8 rounded-lg border-4 border-purple-600 overflow-hidden shadow-2xl">
     <img
       src={gameData.background_image}
       alt={gameData.name}
@@ -44,6 +48,16 @@ export default function GameDetails(){
     />
     <div className="p-6 bg-gray-900">
        <h1 className="text-purple-500 text-3xl font-bold">{gameData.name}</h1>
+         <button
+            
+            className="px-4 py-2 rounded-lg font-bold text-white
+            bg-gradient-to-r from-purple-500 to-cyan-500
+            hover:from-purple-400 hover:to-cyan-400 transition-all duration-200
+            "
+            onClick={() => addToWishList(gameData)}
+              > <FaStar /> {"Add to wishlist"}
+              </button>
+              
        <Rating name="half-rating" value={gameData.rating} precision={0.5} readOnly/>
           <p className="text-cyan-400 text-sm pb-2">Stores: {gameData.stores?.map(s => s.store.name).join(', ')}</p>
           <p className="text-cyan-400 text-sm pb-2">Genre: {gameData.genres?.map(genre => genre.name).join(', ')}</p> 
@@ -61,3 +75,5 @@ export default function GameDetails(){
       </div>
   </div>
 )}
+
+            
