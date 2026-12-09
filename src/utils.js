@@ -10,9 +10,10 @@ export function navClasses(isActive) {
 }
 
 export const SortOptions = [
-  { name: "Default", value: "default" },
+  { name: "Popular", value: "default" },
   { name: "Rating", value: "rating" },
-  { name: "Release Date", value: "release_date" },
+  { name: "Release Date (Newest)", value: "release_date_newest" },
+  { name: "Release Date (Oldest)", value: "release_date_oldest" },
 ];
 
 export function sortGames(games, sortBy) {
@@ -22,9 +23,13 @@ export function sortGames(games, sortBy) {
     case "rating":
       return [...games].sort((a, b) => b.rating - a.rating);
 
-    case "release_date":
+    case "release_date_newest":
       return [...games].sort(
         (a, b) => new Date(b.released) - new Date(a.released),
+      );
+    case "release_date_oldest":
+      return [...games].sort(
+        (a, b) => new Date(a.released) - new Date(b.released),
       );
 
     default:

@@ -24,7 +24,7 @@ const SearchBar = ({ query, setQuery, games, gameData }) => {
         type="search"
         placeholder="Search the catalogue"
         aria-label="Search"
-        className="px-2 py-1.5 text-cyan-600 bg-slate-950 rounded-lg border-2 border-purple-600 focus:outline-none focus:border-4 focus:border-purple-600 w-96"
+        className="px-2 py-1.5 text-cyan-500 bg-slate-950 rounded-lg border-2 border-purple-600 focus:outline-none focus:border-4 focus:border-purple-600 w-96 placeholder:text-cyan-600"
         value={query}
         onChange={(e) => handleChange(e.target.value)}
       />

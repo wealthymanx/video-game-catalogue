@@ -3,7 +3,7 @@ import { useState } from "react";
 import { sortGames, SortOptions } from "../utils";
 
 const GameDisplay = ({ games }) => {
-  const [sortBy, setSortBy] = useState("default");
+  const [sortBy, setSortBy] = useState("popular");
 
   const sortedGames = sortGames(games, sortBy);
 
@@ -15,7 +15,7 @@ const GameDisplay = ({ games }) => {
           onChange={(e) => setSortBy(e.target.value)}
           className="px-4 py-2 text-cyan-400 bg-slate-950 rounded-lg font-bold border-2 border-purple-600 focus:outline-none focus:border-purple-600"
         >
-          <option value="default" hidden>
+          <option value="popular" hidden>
             Sort By
           </option>
           {SortOptions.map((option) => (
