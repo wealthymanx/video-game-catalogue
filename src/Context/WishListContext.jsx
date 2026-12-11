@@ -7,7 +7,11 @@ export function WishlistProvider({ children }) {
   const [wishList, setWishlist] = useState([]);
 
   function addToWishList(game) {
+    if (wishList.some((savedGame) => game.id === savedGame.id)){
+      return;
+    }
     setWishlist([...wishList, game]);
+    
   }
 
   return (

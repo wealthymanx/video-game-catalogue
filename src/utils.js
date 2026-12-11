@@ -6,7 +6,7 @@ export const NavItems = [
 export function navClasses(isActive) {
   return isActive
     ? "block p-6 text-cyan-300 bg-purple-900/50 text-center font-bold"
-    : "block p-6 text-cyan-400 text-center";
+    : "block p-6 text-cyan-400 text-center transition-colors duration-200 hover:bg-cyan-700";
 }
 
 export const SortOptions = [
