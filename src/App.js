@@ -1,12 +1,12 @@
-import GameDisplay from './Components/GameDisplay';
-import { useOutletContext } from 'react-router-dom';
+import GameDisplay from "./Components/GameDisplay";
+import { useOutletContext } from "react-router-dom";
 
 function App() {
-  const { games } = useOutletContext(); 
+  const { games } = useOutletContext();
   return (
-    <div>  
-     <GameDisplay games={games} />
-     </div>   
+    <div>
+      <GameDisplay games={games} />
+    </div>
   );
 }
 export default App;
