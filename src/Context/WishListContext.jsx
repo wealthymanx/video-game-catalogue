@@ -1,11 +1,10 @@
 import { createContext } from "react";
 import { useState } from "react";
 
-export const WishListContext = createContext(1);
+export const WishListContext = createContext(null);
 
 export function WishlistProvider({ children }) {
   const [wishList, setWishlist] = useState([]);
-  console.log("wishlist:", wishList);
 
   function addToWishList(game) {
     setWishlist([...wishList, game]);
