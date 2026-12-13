@@ -7,15 +7,19 @@ export function WishlistProvider({ children }) {
   const [wishList, setWishlist] = useState([]);
 
   function addToWishList(game) {
-    if (wishList.some((savedGame) => game.id === savedGame.id)){
+    if (wishList.some((savedGame) => game.id === savedGame.id)) {
       return;
     }
     setWishlist([...wishList, game]);
-    
   }
 
+  function removeFromWishList(game) {
+    setWishlist(wishList.filter((savedGame) => game.id !== savedGame.id));
+  }
   return (
-    <WishListContext.Provider value={{ wishList, addToWishList }}>
+    <WishListContext.Provider
+      value={{ wishList, addToWishList, removeFromWishList }}
+    >
       {children}
     </WishListContext.Provider>
   );
