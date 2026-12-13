@@ -5,7 +5,7 @@ import { WishListContext } from "../Context/WishListContext.jsx";
 
 export default function GameDetails() {
   const { id } = useParams();
-  const { addToWishList, wishList } = useContext(WishListContext);
+  const { addToWishList, wishList, removeFromWishList } = useContext(WishListContext);
   const location = useLocation();
   const passedGameData = location.state?.gameData;
 
@@ -52,10 +52,9 @@ export default function GameDetails() {
             bg-gradient-to-r from-purple-500 to-cyan-500
             hover:from-purple-400 hover:to-cyan-400 transition-all duration-200
             "
-          onClick={() => addToWishList(gameData)}
-          disabled={isSaved}
+          onClick={() => (isSaved) ? removeFromWishList(gameData) : addToWishList(gameData)}
         >
-          {isSaved ? "Already in your wishlist" : "Add to wishlist"}
+          {isSaved ? "Remove from wishlist" : "Add to wishlist"}
         </button>
 
         <Rating
