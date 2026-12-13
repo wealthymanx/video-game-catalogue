@@ -23,7 +23,7 @@ export default function GameDetails() {
   useEffect(() => {
     const fetchGameDetails = async () => {
       const response = await fetch(
-        `https://api.rawg.io/api/games/${id}?key=${process.env.REACT_APP_API_KEY}`,
+        `https://api.rawg.io/api/games/${id}?key=${import.meta.env.VITE_API_KEY}`,
       );
 
       const data = await response.json();
