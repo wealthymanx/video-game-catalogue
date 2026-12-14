@@ -36,7 +36,9 @@ export default function GameDetails() {
   if (loading) {
     return <p>Loading data</p>;
   }
+  
   const isSaved = wishList.some((savedGame) => gameData.id === savedGame.id);
+
   return (
     <div className="max-w-4xl mx-auto mt-8 rounded-lg border-4 border-purple-600 overflow-hidden shadow-2xl">
       <img
