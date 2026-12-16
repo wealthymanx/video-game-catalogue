@@ -24,13 +24,13 @@ const SearchBar = ({ query, setQuery, games, gameData }) => {
         type="search"
         placeholder="Search the catalogue"
         aria-label="Search"
-        className="px-2 py-1.5 text-cyan-500 bg-slate-950 rounded-lg border-2 border-purple-600 focus:outline-none focus:border-4 focus:border-purple-600 w-96 placeholder:text-cyan-600"
+        className="px-2 py-1.5 text-white bg-slate-950 border-2 border-gray-800 rounded-md focus:outline-none focus:border-2 focus:border-accent/90 w-96 placeholder:text-white"
         value={query}
         onChange={(e) => handleChange(e.target.value)}
       />
 
       {dropDown && (
-        <div className="absolute top-full left-0 z-30 w-96 border rounded border-black bg-gray-900 text-cyan-600">
+        <div className="absolute top-full left-0 z-30 w-96 border rounded border-black bg-gray-900 text-white">
           {filteredGames?.slice(0, 3).map((game, index) => (
             <Fragment key={game.id}>
               {" "}

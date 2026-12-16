@@ -5,15 +5,15 @@ export const NavItems = [
 ];
 export function navClasses(isActive) {
   return isActive
-    ? "block p-6 text-cyan-300 bg-purple-900/50 text-center font-bold"
-    : "block p-6 text-cyan-400 text-center transition-colors duration-200 hover:bg-cyan-700";
+    ? "block p-6 text-gray-100 text-center bg-gray-800"
+    : "block p-6 text-gray-100 text-center transition-colors duration-200 hover:bg-accent/90";
 }
 
 export const SortOptions = [
   { name: "Popular", value: "default" },
   { name: "Rating", value: "rating" },
-  { name: "Release Date (Newest)", value: "release_date_newest" },
-  { name: "Release Date (Oldest)", value: "release_date_oldest" },
+  { name: "Newest", value: "release_date_newest" },
+  { name: "Oldest", value: "release_date_oldest" },
 ];
 
 export function sortGames(games, sortBy) {

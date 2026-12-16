@@ -8,6 +8,9 @@ module.exports = {
     extend: {
       fontFamily: {
         'bitcount': ['Bitcount Grid Single', 'monospace'],
+      }, 
+      colors: { 
+        accent: "#BD93F9"
       }
     },
   },

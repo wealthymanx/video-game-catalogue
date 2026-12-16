@@ -11,13 +11,13 @@ export default function GameCard({ gameData }) {
 
   return (
     <div
-      className=" flex flex-col flex-nowrap justify-center gap-1 rounded-lg border-[3px]
-        border-purple-600 shadow-lg cursor-pointer mt-2 
-        hover:scale-110 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+      className=" flex flex-col flex-nowrap justify-center gap-1 rounded-lg
+        bg-gray-800 shadow-lg cursor-pointer mt-2 
+        hover:scale-110 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:bg-accent/90"
       onClick={handleCardClick}
     >
       <div className="h-12 flex items-center justify-center">
-        <h1 className="text-sm font-medium text-cyan-400 text-center">
+        <h1 className="text-sm font-medium text-white text-center">
           {gameData.name}
         </h1>
       </div>
@@ -35,7 +35,9 @@ export default function GameCard({ gameData }) {
           precision={0.5}
           readOnly
         />
-        <p className="text-cyan-200 text-xs mb-1 text-center">
+        </div>
+        <div>
+        <p className="text-gray-300 text-xs mt-2 mb-3 text-center">
           Released:{" "}
           {gameData.released ? format(gameData.released, "PPP") : "TBA"}{" "}
         </p>
