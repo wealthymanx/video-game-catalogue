@@ -41,61 +41,73 @@ export default function GameDetails() {
   const isSaved = wishList.some((savedGame) => gameData.id === savedGame.id);
 
   return (
-    <div className="max-w-2xl pl-6 mt-8">
-      <div className="flex gap-4">
-        {/* column 1: cover */}
-           <img
+    <div className="relative overflow-hidden flex-1">
+      <img
+        src={gameData.background_image}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover opacity-10"
+      />
+
+      <div className=" relative max-w-5xl mx-auto px-4 mt-4 z-10">
+        <div className="flex gap-4 items-start">
+          {/* column 1: cover */}
+          <img
             src={gameData.background_image}
             alt={gameData.name}
-            className="object-cover w-1/3"/>
-            {/* column 2: info */}
-        <div className="flex-1">
-          <h1 className="text-white text-3xl font-bold">{gameData.name}</h1>
-          <button
-            className="px-4 py-2 mt-6 rounded-lg text-gray-900
+            className="aspect-[4/3] object-cover rounded-lg shadow-2xl ring-1 ring-black/50 w-1/3"
+          />
+
+          {/* column 2: info */}
+          <div className="flex-1">
+            <h1 className="text-white text-3xl font-bold">{gameData.name}</h1>
+            <button
+              className="px-4 py-2 mt-6 rounded-lg text-gray-900
             bg-accent
             "
-            onClick={() =>
-              isSaved ? removeFromWishList(gameData) : addToWishList(gameData)
-            }
-          >
-            {isSaved ? "Remove from wishlist" : "Wishlist"}
-          </button>
-          <Rating
-            name="half-rating"
-            value={gameData.rating}
-            precision={0.5}
-            readOnly
-          />
-          <p className="text-gray-300 text-sm pb-2">
-            Stores: {gameData.stores?.map((s) => s.store.name).join(", ")}
-          </p>
-          <p className="text-gray-300 text-sm pb-2">
-            Genre: {gameData.genres?.map((genre) => genre.name).join(", ")}
-          </p>
-          <p className="text-gray-300 text-sm pb-2">
-            Platforms:{" "}
-            {gameData.platforms
-              ?.map((platform) => platform.platform.name)
-              .join(", ")}
-          </p>
-          <p className="text-white text-sm pb-2">
-            Playtime: {gameData.playtime} hours
-          </p>
-       
+              onClick={() =>
+                isSaved ? removeFromWishList(gameData) : addToWishList(gameData)
+              }
+            >
+              {isSaved ? "Remove from wishlist" : "Wishlist"}
+            </button>
+            <Rating
+              name="half-rating"
+              value={gameData.rating}
+              precision={0.5}
+              readOnly
+            />
+
+            <p className="text-gray-300 text-sm pb-2">
+              Stores: {gameData.stores?.map((s) => s.store.name).join(", ")}
+            </p>
+            <p className="text-gray-300 text-sm pb-2">
+              Genre: {gameData.genres?.map((genre) => genre.name).join(", ")}
+            </p>
+            <p className="text-gray-300 text-sm pb-2">
+              Platforms:{" "}
+              {gameData.platforms
+                ?.map((platform) => platform.platform.name)
+                .join(", ")}
+            </p>
+            <p className="text-gray-300 text-sm pb-2">
+              Playtime: {gameData.playtime} hours
+            </p>
+            <p
+              className={`text-gray-400 text-sm ${expanded ? "" : "line-clamp-4"}`}
+            >
+              {gameData.description_raw}
+            </p>
+            {gameData.description_raw && (
+              <button
+                className="text-accent text-sm hover:underline pb-2"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? "Show less" : "Read more"}
+              </button>
+            )}
+          </div>
         </div>
       </div>
-         <p className={`text-gray-400 text-sm ${expanded ? "" : "line-clamp-4"}`}>
-            {gameData.description_raw}
-          </p>
-          {gameData.description_raw && (
-            <button
-              className="text-accent text-sm hover:underline pb-2"
-              onClick={() => setExpanded(!expanded)}
-            >
-              {expanded ? "Show less" : "Read more"}
-            </button>
-          )}
     </div>
   );
 }
