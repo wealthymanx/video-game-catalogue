@@ -7,7 +7,7 @@ export default function Wishlist() {
 
   if (wishList.length === 0) {
     return (
-      <p className="text-cyan-400 text-center mt-10 text-xl flex-grow">
+      <p className="text-gray-400 text-center mt-10 text-xl flex-grow">
         Your wishlist is empty!
       </p>
     );

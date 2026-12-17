@@ -12,7 +12,7 @@ export default function Layout() {
     const fetchGames = async () => {
       try {
         const response = await fetch(
-          `https://api.rawg.io/api/games?key=${import.meta.env.VITE_API_KEY}&page_size=15`,
+          `https://api.rawg.io/api/games?key=${import.meta.env.VITE_API_KEY}&page_size=30`,
         );
         if (!response.ok) {
           throw new Error("Error");
