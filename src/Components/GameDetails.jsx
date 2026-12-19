@@ -39,6 +39,7 @@ export default function GameDetails() {
   }
 
   const isSaved = wishList.some((savedGame) => gameData.id === savedGame.id);
+  const englishDescription = gameData.description_raw?.split("Español")[0];
 
   return (
     <div className="relative overflow-hidden flex-1">
@@ -61,7 +62,7 @@ export default function GameDetails() {
           <div className="flex-1">
             <h1 className="text-white text-3xl font-bold">{gameData.name}</h1>
             <button
-              className="px-4 py-2 mt-6 rounded-lg text-gray-900
+              className="p-4 mt-6 rounded-lg text-gray-900
             bg-accent
             "
               onClick={() =>
@@ -95,9 +96,9 @@ export default function GameDetails() {
             <p
               className={`text-gray-400 text-sm ${expanded ? "" : "line-clamp-4"}`}
             >
-              {gameData.description_raw}
+              {englishDescription}
             </p>
-            {gameData.description_raw && (
+            {englishDescription && (
               <button
                 className="text-accent text-sm hover:underline pb-2"
                 onClick={() => setExpanded(!expanded)}
