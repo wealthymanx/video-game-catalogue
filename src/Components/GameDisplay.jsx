@@ -13,10 +13,10 @@ const GameDisplay = ({ games }) => {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="px-4 py-2 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+          className="p-2 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
         >
           <option value="popular" hidden>
-            Sort By
+            Filter by
           </option>
           {SortOptions.map((option) => (
             <option key={option.value} value={option.value}>
