@@ -28,7 +28,7 @@ export default function GameCard({ gameData }) {
           alt={gameData.name}
         />
       </div>
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center py-1">
         <Rating
           name="half-rating"
           value={gameData.rating}
@@ -37,7 +37,7 @@ export default function GameCard({ gameData }) {
         />
         </div>
         <div>
-        <p className="text-gray-300 text-xs mt-2 mb-3 text-center">
+        <p className="text-gray-300 text-xs pb-1 text-center">
           Released:{" "}
           {gameData.released ? format(gameData.released, "PPP") : "TBA"}{" "}
         </p>
