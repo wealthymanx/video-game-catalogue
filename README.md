@@ -1,6 +1,6 @@
 # Video Game Catalogue 
 
-Browse games, see their details, and build a wishlist. Built with React and the RAWG API, with Steam integration and a desktop app planned.
+Browse games, see their details, and build a wishlist. Built with React and RAWG, with Steam integration and a desktop app in the upcoming weeks.
 
 
 ## Features
