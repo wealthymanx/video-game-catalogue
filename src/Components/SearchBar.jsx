@@ -10,7 +10,7 @@ const SearchBar = ({ query, setQuery, games }) => {
   const navigate = useNavigate();
 
   const handleDropClick = (game) => {
-    navigate(`/game/${game.id}`, { state: { gameData: game } });
+    navigate(`/game/${game.slug}`, { state: { gameData: game } });
     handleChange("");
   };
 

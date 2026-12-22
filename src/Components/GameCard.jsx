@@ -6,14 +6,14 @@ export default function GameCard({ gameData }) {
   const navigate = useNavigate();
 
   const handleCardClick = () => {
-    navigate(`/game/${gameData.id}`, { state: { gameData } });
+    navigate(`/game/${gameData.slug}`, { state: { gameData } });
   };
 
   return (
     <div
       className=" flex flex-col flex-nowrap justify-center gap-1 rounded-lg
         bg-gray-800 shadow-lg cursor-pointer mt-2 
-        hover:scale-110 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:bg-accent/90"
+        hover:scale-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:bg-accent/90"
       onClick={handleCardClick}
     >
       <div className="h-12 flex items-center justify-center">
