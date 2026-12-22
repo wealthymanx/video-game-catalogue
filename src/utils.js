@@ -10,7 +10,6 @@ export function navClasses(isActive) {
 }
 
 export const SortOptions = [
-  { name: "Genre", value: "genre"},
   { name: "Popular", value: "default" },
   { name: "Rating", value: "rating" },
   { name: "Newest", value: "release_date_newest" },
