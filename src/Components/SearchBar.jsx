@@ -20,18 +20,18 @@ const SearchBar = ({ query, setQuery, games }) => {
   };
 
   return (
-    <div className="relative">
+    <div className="relative w-[450px]">
       <input
         type="search"
         placeholder="Search the catalogue"
         aria-label="Search"
-        className="p-2 text-gray-200 bg-slate-950 border-2 border-gray-800 rounded-md focus:outline-none focus:border-2 focus:border-accent/90 w-96 placeholder:text-gray-400 placeholder:italic"
+        className="p-2 text-gray-200 bg-slate-950 border-2 border-gray-800 w-full rounded-md focus:outline-none focus:border-2 focus:border-accent/90 placeholder:text-gray-400 placeholder:italic"
         value={query}
         onChange={(e) => handleChange(e.target.value)}
       />
 
       {dropDown && (
-        <div className="absolute top-full left-0 z-20 w-96 border rounded border-black bg-gray-900 text-white">
+        <div className="absolute top-full left-0 z-20 border rounded w-full border-black bg-gray-900 text-white">
           {filteredGames?.slice(0, 4).map((game) => (
             <Fragment key={game.id}>
               {" "}
@@ -44,7 +44,7 @@ const SearchBar = ({ query, setQuery, games }) => {
                 <img
                   src={game.background_image}
                   alt={game.name}
-                  className="size-12 object-cover rounded "
+                  className="size-12 object-cover rounded"
                 />
                 {game.name}
               </div>

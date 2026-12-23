@@ -17,7 +17,7 @@ const router = createBrowserRouter([
       { path: "/", element: <App /> },
       { path: "/library", element: <Library /> },
       { path: "/wishlist", element: <Wishlist /> },
-      { path: "/game/:id", element: <GameDetails /> },
+      { path: "/game/:slug", element: <GameDetails /> },
       { path: "*", element: <NoPageFound /> },
     ],
   },
