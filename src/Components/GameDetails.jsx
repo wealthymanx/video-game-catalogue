@@ -46,66 +46,74 @@ export default function GameDetails() {
       <img
         src={gameData.background_image}
         alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-10"
+        className="absolute inset-0 w-full h-full object-cover opacity-5 blur-sm"
       />
 
-      <div className=" relative max-w-5xl mx-auto px-4 mt-4 z-10">
-        <div className="flex gap-4 items-start">
+      <div className=" relative max-w-5xl px-4 mt-4 z-10">
+        <div className="flex gap-4 items-center">
           {/* column 1: cover */}
-          <img
-            src={gameData.background_image}
-            alt={gameData.name}
-            className="aspect-[4/3] object-cover rounded-lg shadow-2xl ring-1 ring-black/50 w-1/3"
-          />
-
+          <div className="w-1/2 ">
+          
+            <img
+              src={gameData.background_image}
+              alt={gameData.name}
+              className="aspect-[4/3] object-cover rounded-lg shadow-3xl ring-1 ring-black/50 w-full"
+            />
+          </div>
           {/* column 2: info */}
-          <div className="flex-1">
-            <h1 className="text-white text-3xl font-bold">{gameData.name}</h1>
+          <div className="flex-1 ml-2">
+              <h1 className="text-white text-3xl font-bold mb-2">
+              {gameData.name}
+            </h1>
+            <div className="flex items-center mt-2">
+            <Rating
+              name="half-rating"
+              value={gameData.rating}
+              precision={0.5}
+              className="!text-3xl"
+              readOnly
+            />
+
             <button
-              className="p-4 mt-6 rounded-lg text-gray-900
+              className="rounded-lg text-gray-900 w-44 py-2 font-medium text-sm shrink-0
             bg-accent
             "
               onClick={() =>
                 isSaved ? removeFromWishList(gameData) : addToWishList(gameData)
               }
             >
-              {isSaved ? "Remove from wishlist" : "Wishlist"}
+              {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
             </button>
-            <Rating
-              name="half-rating"
-              value={gameData.rating}
-              precision={0.5}
-              readOnly
-            />
-
-            <p className="text-gray-300 text-sm pb-2">
-              Stores: {gameData.stores?.map((s) => s.store.name).join(", ")}
-            </p>
-            <p className="text-gray-300 text-sm pb-2">
-              Genre: {gameData.genres?.map((genre) => genre.name).join(", ")}
-            </p>
-            <p className="text-gray-300 text-sm pb-2">
-              Platforms:{" "}
-              {gameData.platforms
-                ?.map((platform) => platform.platform.name)
-                .join(", ")}
-            </p>
-            <p className="text-gray-300 text-sm pb-2">
-              Playtime: {gameData.playtime} hours
-            </p>
-            <p
-              className={`text-gray-400 text-sm ${expanded ? "" : "line-clamp-4"}`}
+            </div>
+             <p
+              className={`text-gray-300 mt-4 text-sm ${expanded ? "" : "line-clamp-5"}`}
             >
               {englishDescription}
             </p>
             {englishDescription && (
               <button
-                className="text-accent text-sm hover:underline pb-2"
+                className="text-accent text-sm hover:underline pb-4"
                 onClick={() => setExpanded(!expanded)}
               >
                 {expanded ? "Show less" : "Read more"}
               </button>
             )}
+            <p className="text-gray-200 text-sm pb-2">
+              Stores: {gameData.stores?.map((s) => s.store.name).join(", ")}
+            </p>
+            <p className="text-gray-200 text-sm pb-2">
+              Genre: {gameData.genres?.map((genre) => genre.name).join(", ")}
+            </p>
+            <p className="text-gray-200 text-sm pb-2">
+              Platforms:{" "}
+              {gameData.platforms
+                ?.map((platform) => platform.platform.name)
+                .join(", ")}
+            </p>
+            <p className="text-gray-200 text-sm pb-2">
+              Playtime: {gameData.playtime} hours
+            </p>
+           
           </div>
         </div>
       </div>

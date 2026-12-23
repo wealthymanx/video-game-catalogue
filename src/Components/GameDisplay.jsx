@@ -26,7 +26,7 @@ const GameDisplay = ({ games }) => {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="p-2 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+          className="p-1 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
         >
           <option value="popular" hidden>
             Filter by
@@ -40,7 +40,7 @@ const GameDisplay = ({ games }) => {
         <select
           value={selectedGenre}
           onChange={(e) => setSelectedGenre(e.target.value)}
-          className="p-2 ml-2 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+          className="p-1 ml-2 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
         >
           <option value="all">All genres</option>
           {genreOptions.map((genre) => (
