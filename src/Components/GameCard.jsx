@@ -25,7 +25,7 @@ export default function GameCard({ gameData }) {
         />
       </div>
          <div className="h-10 flex items-center justify-center">
-        <h1 className="text-sm font-medium text-white text-center">
+        <h1 className="text-md font-medium text-white text-center pt-1 truncate">
           {gameData.name}
         </h1>
       </div>
@@ -34,12 +34,12 @@ export default function GameCard({ gameData }) {
           name="half-rating"
           value={gameData.rating}
           precision={0.5}
-          className="!text-accent"
+          className="!text-accent p-1"
           readOnly
         />
         </div>
         <div>
-        <p className="text-gray-300 text-xs text-center mb-1">
+        <p className="text-gray-300 text-xs text-center p-1">
           {" "}
           {gameData.released ? format(gameData.released, "yyyy") : "TBA"}{" "}
         </p>
