@@ -29,7 +29,7 @@ const GameDisplay = ({ games }) => {
           className="p-1 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
         >
           <option value="popular" hidden>
-            Filter by
+            Sort by
           </option>
           {SortOptions.map((option) => (
             <option key={option.value} value={option.value}>
