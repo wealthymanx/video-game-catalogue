@@ -4,7 +4,7 @@ import { Rating } from "@mui/material";
 import { WishListContext } from "../Context/WishListContext.jsx";
 
 export default function GameDetails() {
-  const { id } = useParams();
+  const { slug } = useParams();
   const { addToWishList, wishList, removeFromWishList } =
     useContext(WishListContext);
   const location = useLocation();
@@ -19,12 +19,12 @@ export default function GameDetails() {
       setGameData(passedGameData);
       setLoading(false);
     }
-  }, [id, passedGameData]);
+  }, [slug, passedGameData]);
 
   useEffect(() => {
     const fetchGameDetails = async () => {
       const response = await fetch(
-        `https://api.rawg.io/api/games/${gameData.slug}?key=${import.meta.env.VITE_API_KEY}`,
+        `https://api.rawg.io/api/games/${slug}?key=${import.meta.env.VITE_API_KEY}`,
       );
 
       const data = await response.json();
@@ -32,7 +32,7 @@ export default function GameDetails() {
       setLoading(false);
     };
     fetchGameDetails();
-  }, [id]);
+  }, [slug]);
 
   if (loading) {
     return <p>Loading data</p>;
