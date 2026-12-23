@@ -12,8 +12,8 @@ export default function GameCard({ gameData }) {
   return (
     <div
       className=" flex flex-col flex-nowrap justify-center rounded-md
-        bg-gray-800 shadow-lg cursor-pointer
-        hover:scale-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:bg-accent/90"
+        bg-gray-800 shadow-lg cursor-pointer border-2 border-transparent
+        hover:scale-100 transition-all duration-200 hover:shadow-2xl hover:-translate-y-2 hover:border-accent"
       onClick={handleCardClick}
     >
    
@@ -34,13 +34,14 @@ export default function GameCard({ gameData }) {
           name="half-rating"
           value={gameData.rating}
           precision={0.5}
+          className="!text-accent"
           readOnly
         />
         </div>
         <div>
-        <p className="text-gray-300 text-xs text-center">
+        <p className="text-gray-300 text-xs text-center mb-1">
           {" "}
-          {gameData.released ? format(gameData.released, "PP") : "TBA"}{" "}
+          {gameData.released ? format(gameData.released, "yyyy") : "TBA"}{" "}
         </p>
       </div>
     </div>

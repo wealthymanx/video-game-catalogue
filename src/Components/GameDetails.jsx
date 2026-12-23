@@ -99,19 +99,19 @@ export default function GameDetails() {
               </button>
             )}
             <p className="text-gray-200 text-sm pb-2">
-              Stores: {gameData.stores?.map((s) => s.store.name).join(", ")}
+              <span className="text-accent">Stores: </span> {gameData.stores?.map((s) => s.store.name).join(", ")}
             </p>
             <p className="text-gray-200 text-sm pb-2">
-              Genre: {gameData.genres?.map((genre) => genre.name).join(", ")}
+              <span className="text-accent">Genre: </span>{gameData.genres?.map((genre) => genre.name).join(", ")}
             </p>
             <p className="text-gray-200 text-sm pb-2">
-              Platforms:{" "}
+             <span className="text-accent">Platforms: </span>{" "}
               {gameData.platforms
                 ?.map((platform) => platform.platform.name)
                 .join(", ")}
             </p>
             <p className="text-gray-200 text-sm pb-2">
-              Playtime: {gameData.playtime} hours
+             <span className="text-accent">Playtime: </span>{gameData.playtime} hours
             </p>
            
           </div>
