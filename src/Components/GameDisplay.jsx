@@ -22,7 +22,7 @@ const GameDisplay = ({ games }) => {
 
   return (
     <div>
-      <div className="px-8 mb-4 pt-2">
+      <div className="pl-4 mb-2 pt-2">
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
@@ -40,7 +40,7 @@ const GameDisplay = ({ games }) => {
         <select
           value={selectedGenre}
           onChange={(e) => setSelectedGenre(e.target.value)}
-          className="p-1 ml-2 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+          className="p-1 ml-1 text-white bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
         >
           <option value="all">All genres</option>
           {genreOptions.map((genre) => (
@@ -50,7 +50,7 @@ const GameDisplay = ({ games }) => {
           ))}
         </select>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-5 w-full px-8 max-w-[2000px] pl-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 w-full px-4 max-w-[2000px]">
         {games
           ? filteredGames.map((game) => (
               <GameCard key={game.id} gameData={game} />
