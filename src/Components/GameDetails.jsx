@@ -50,14 +50,14 @@ export default function GameDetails() {
       />
 
       <div className=" relative max-w-5xl px-4 mt-4 z-10">
-        <div className="flex gap-4 items-center">
+        <div className="flex gap-4">
           {/* column 1: cover */}
           <div className="w-1/2 ">
           
             <img
               src={gameData.background_image}
               alt={gameData.name}
-              className="aspect-[4/3] object-cover rounded-lg shadow-3xl ring-1 ring-black/50 w-full"
+              className="aspect-video object-cover rounded-lg shadow-3xl ring-1 ring-black/50"
             />
           </div>
           {/* column 2: info */}

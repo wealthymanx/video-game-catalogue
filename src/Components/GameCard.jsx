@@ -11,38 +11,35 @@ export default function GameCard({ gameData }) {
 
   return (
     <div
-      className=" flex flex-col flex-nowrap justify-center rounded-md
-        bg-gray-800 shadow-lg cursor-pointer border-2 border-transparent
-        hover:scale-100 transition-all duration-200 hover:shadow-2xl hover:-translate-y-2 hover:border-accent"
+      className="flex flex-col flex-nowrap justify-center rounded-md overflow-hidden
+        bg-gray-800 shadow-lg cursor-pointer
+        "
       onClick={handleCardClick}
     >
-   
       <div>
         <img
-          className="!w-full !h-48 flex object-cover rounded-t-md"
+          className="flex !w-full object-cover aspect-video rounded-t-sm hover:scale-105 transition-all duration-200 hover:shadow-2xl hover:-translate-y-2 hover:brightness-110"
           src={gameData.background_image}
           alt={gameData.name}
         />
       </div>
-         <div className="h-10 flex items-center justify-center">
-        <h1 className="text-md font-medium text-white text-center pt-1 truncate">
+      <div className="items-left px-2 pt-2 mb-1">
+        <h1 className="text-base font-medium text-white text-left truncate">
           {gameData.name}
         </h1>
       </div>
-      <div className="flex flex-col items-center">
+      <div className="flex justify-between p-2">
+        <p className="text-gray-300 text-xs text-left">
+          {" "}
+          {gameData.released ? format(gameData.released, "yyyy") : "TBA"}{" "}
+        </p>
         <Rating
           name="half-rating"
           value={gameData.rating}
           precision={0.5}
-          className="!text-accent p-1"
+          className="!text-accent !text-sm [&_.MuiRating-iconEmpty]:text-slate-500"
           readOnly
         />
-        </div>
-        <div>
-        <p className="text-gray-300 text-xs text-center p-1">
-          {" "}
-          {gameData.released ? format(gameData.released, "yyyy") : "TBA"}{" "}
-        </p>
       </div>
     </div>
   );

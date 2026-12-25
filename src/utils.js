@@ -5,8 +5,8 @@ export const NavItems = [
 ];
 export function navClasses(isActive) {
   return isActive
-    ? "block p-4 text-accent text-center bg-accent/30"
-    : "block p-4 text-gray-100 text-center transition-colors duration-200 hover:bg-accent/90";
+    ? "block px-6 py-2 text-accent text-left bg-accent/30"
+    : "block px-6 py-2 text-gray-100 text-left transition-colors duration-200 hover:bg-accent/90";
 }
 
 export const SortOptions = [
