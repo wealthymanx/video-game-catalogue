@@ -3,8 +3,9 @@ import { Rating } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
 export default function GameCard({ gameData }) {
+  
   const navigate = useNavigate();
-
+  
   const handleCardClick = () => {
     navigate(`/game/${gameData.slug}`, { state: { gameData } });
   };
