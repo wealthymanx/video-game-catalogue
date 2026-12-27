@@ -10,6 +10,8 @@ export default function GameCard({ gameData }) {
     navigate(`/game/${gameData.slug}`, { state: { gameData } });
   };
 
+  const smallImage = gameData.background_image?.replace("media/","media/crop/600/400/")
+
   return (
     <div
       className="flex flex-col flex-nowrap justify-center rounded-md overflow-hidden
@@ -20,7 +22,7 @@ export default function GameCard({ gameData }) {
       <div>
         <img
           className="flex !w-full object-cover aspect-video rounded-t-sm hover:scale-105 transition-all duration-200 hover:shadow-2xl hover:-translate-y-2 hover:brightness-110"
-          src={gameData.background_image}
+          src={smallImage}
           alt={gameData.name}
         />
       </div>

@@ -1,11 +1,36 @@
-import React, { useState, Fragment } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { useNavigate } from "react-router-dom";
 
-const SearchBar = ({ query, setQuery, games }) => {
+const SearchBar = () => {
   const [dropDown, setDropdown] = useState(false);
-  const filteredGames = games?.filter((game) =>
-    game.name.toLowerCase().startsWith(query.toLowerCase()),
-  );
+  const [searchResults, setSearchResults] = useState([]);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    if (query === "") {
+      setSearchResults([])
+      return;
+    } 
+    const fetchGames = async () => {
+      try {
+        const response = await fetch(
+          `https://api.rawg.io/api/games?key=${import.meta.env.VITE_API_KEY}&page_size=4&ordering=-added&search=${query}`,
+        );
+        if (!response.ok) {
+          throw new Error("Error");
+        }
+        const gameResults = await response.json();
+        setSearchResults(gameResults.results);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    const timer = setTimeout(fetchGames, 400);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [query]);
 
   const navigate = useNavigate();
 
@@ -32,7 +57,7 @@ const SearchBar = ({ query, setQuery, games }) => {
 
       {dropDown && (
         <div className="absolute top-full left-0 z-20 border rounded w-full border-black bg-gray-900 text-white">
-          {filteredGames?.slice(0, 4).map((game) => (
+          {searchResults.map((game) => (
             <Fragment key={game.id}>
               {" "}
               <div

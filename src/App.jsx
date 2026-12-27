@@ -7,12 +7,21 @@ function App() {
     <div>
       <GameDisplay games={games} />
       <div className="flex justify-center gap-1">
-      <button onClick={() => setPage((prev) => prev + 1 )} className="p-2  text-white text-sm bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
-        > Load more </button>
-      <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}className="p-2 text-white text-sm bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90">Back to top</button>
+        <button
+          onClick={() => setPage((prev) => prev + 1)}
+          className="p-2  text-white text-sm bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+        >
+          {" "}
+          Load more{" "}
+        </button>
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="p-2 text-white text-sm bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+        >
+          Back to top
+        </button>
+      </div>
     </div>
-    </div>
-    
   );
 }
 export default App;
