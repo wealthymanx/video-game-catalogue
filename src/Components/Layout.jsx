@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { Outlet } from "react-router-dom";
 
 export default function Layout() {
-  const [query, setQuery] = useState("");
   const [games, setGames] = useState(null);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
@@ -30,10 +29,10 @@ export default function Layout() {
 
   return (
     <div>
-      <Header query={query} setQuery={setQuery} games={games} />
+      <Header />
       <div className="flex min-h-screen">
         <SideNav />
-        <Outlet context={{ games: games , setPage: setPage}} />
+        <Outlet context={{ games: games, setPage: setPage }} />
       </div>
     </div>
   );

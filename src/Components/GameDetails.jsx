@@ -46,7 +46,7 @@ export default function GameDetails() {
       <img
         src={gameData.background_image}
         alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-5 blur-sm"
+        className="absolute inset-0 w-full h-full object-cover opacity-15 blur-sm"
       />
 
       <div className=" relative max-w-5xl px-4 mt-4 z-10">
@@ -70,7 +70,7 @@ export default function GameDetails() {
               name="half-rating"
               value={gameData.rating}
               precision={0.5}
-              className="!text-3xl"
+              className="!text-3xl !text-accent"
               readOnly
             />
 
@@ -92,28 +92,27 @@ export default function GameDetails() {
             </p>
             {englishDescription && (
               <button
-                className="text-accent text-sm hover:underline pb-4"
+                className="text-accent text-xs hover:underline pb-4"
                 onClick={() => setExpanded(!expanded)}
               >
                 {expanded ? "Show less" : "Read more"}
               </button>
             )}
-            <p className="text-gray-200 text-sm pb-2">
-              <span className="text-accent">Stores: </span> {gameData.stores?.map((s) => s.store.name).join(", ")}
+            <p className="text-gray-200 text-xs pb-2">
+              <span className="text-accent font-medium">Stores: </span> {gameData.stores?.map((s) => s.store.name).join(", ")}
             </p>
-            <p className="text-gray-200 text-sm pb-2">
-              <span className="text-accent">Genre: </span>{gameData.genres?.map((genre) => genre.name).join(", ")}
+            <p className="text-gray-200 text-xs pb-2">
+              <span className="text-accent text-xs font-medium">Genre: </span>{gameData.genres?.map((genre) => genre.name).join(", ")}
             </p>
-            <p className="text-gray-200 text-sm pb-2">
-             <span className="text-accent">Platforms: </span>{" "}
+            <p className="text-gray-200 text-xs pb-2">
+             <span className="text-accent text-xs font-medium">Platforms: </span>{" "}
               {gameData.platforms
                 ?.map((platform) => platform.platform.name)
                 .join(", ")}
             </p>
-            <p className="text-gray-200 text-sm pb-2">
-             <span className="text-accent">Playtime: </span>{gameData.playtime} hours
+            <p className="text-gray-200 text-xs pb-2">
+             <span className="text-accent font-medium">Playtime: </span>{gameData.playtime} hours
             </p>
-           
           </div>
         </div>
       </div>
