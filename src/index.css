@@ -6,7 +6,7 @@
 
 @layer base {
   body {
-    @apply bg-gray-900 m-0;
+    @apply bg-zinc-950 m-0;
   }
 
   #root {
@@ -25,4 +25,18 @@ body {
 code {
   font-family:
     source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+.thumb-strip::-webkit-scrollbar {
+  height: 7px;
+}
+.thumb-strip::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+.thumb-strip::-webkit-scrollbar-thumb {
+  background: #BD93F9;
+  border-radius: 999px;
+}
+.thumb-strip::-webkit-scrollbar-thumb:hover {
+  background: #D6BCFB;
 }

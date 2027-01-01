@@ -13,7 +13,7 @@ const GameDisplay = ({ games }) => {
       selectedGenre === "all" ||
       game.genres?.some((genre) => genre.name === selectedGenre),
   );
-
+  
   const genreOptions = [
     ...new Set(
       games?.flatMap((game) => game.genres).map((genre) => genre.name),
@@ -26,7 +26,7 @@ const GameDisplay = ({ games }) => {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="p-1 text-white text-sm bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+          className="p-1 text-white text-sm bg-zinc-950 rounded-lg border-2 border-zinc-800 focus:outline-none focus:border-accent/90"
         >
           <option value="popular" hidden>
             Sort by
@@ -40,7 +40,7 @@ const GameDisplay = ({ games }) => {
         <select
           value={selectedGenre}
           onChange={(e) => setSelectedGenre(e.target.value)}
-          className="p-1 ml-2.5 text-white text-sm bg-slate-950 rounded-lg border-2 border-gray-800 focus:outline-none focus:border-accent/90"
+          className="p-1 text-white text-sm bg-zinc-950 rounded-lg border-2 border-zinc-800 focus:outline-none focus:border-accent/90"
         >
           <option value="all">All genres</option>
           {genreOptions.map((genre) => (
