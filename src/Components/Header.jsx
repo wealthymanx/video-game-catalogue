@@ -16,7 +16,8 @@ export default function Header() {
         Game Catalogue
       </h1>
       <SearchBar />
-      <div className="flex-1"></div>
+      
+      <div className="flex-1 text-right"><button className="text-accent">Sign In</button></div>
     </header>
   );
 }

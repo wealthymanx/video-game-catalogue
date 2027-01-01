@@ -62,13 +62,14 @@ export default function GameDetails() {
       <img
         src={gameData.background_image}
         alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-10 blur-sm"
+        className="absolute inset-0 w-full h-full object-cover opacity-60 blur-sm"
       />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-zinc-950"></div>
 
       <div className=" relative max-w-5xl px-4 mt-4 z-10 mx-auto">
-        <div className="flex gap-4">
+        <div className="grid grid-cols-[1fr_20rem] gap-4 items-start">
           {/* column 1: cover */}
-          <div className="w-1/2 ">
+          <div className="min-w-0">
             <img
               src={mainImage}
               alt={gameData.name}
@@ -81,14 +82,18 @@ export default function GameDetails() {
                   src={shot.image}
                   alt="game screenshots"
                   className={`w-1/5 aspect-video object-cover cursor-pointer hover:opacity-80 shrink-0 ${selectedIndex === index ? "border border-white" : "border-none"}`}
-                  onClick={(e) => {setSelectedIndex(index)
-                    e.target.scrollIntoView({ behavior: 'smooth', block: "nearest"});
+                  onClick={(e) => {
+                    setSelectedIndex(index);
+                    e.target.scrollIntoView({
+                      behavior: "smooth",
+                      block: "nearest",
+                    });
                   }}
                 />
               ))}
             </div>
-             <p
-              className={`text-gray-300 mt-4 text-xs ${expanded ? "" : "line-clamp-5"}`}
+            <p
+              className={`text-zinc-300 mt-4 text-xs ${expanded ? "" : "line-clamp-5"}`}
             >
               {englishDescription}
             </p>
@@ -100,60 +105,66 @@ export default function GameDetails() {
                 {expanded ? "Show less" : "Read more"}
               </button>
             )}
-       
           </div>
           {/* column 2: info */}
-          <div className="flex-1 ml-2 ">
-              <div className="flex items-center w-1/2">
-              <img src={gameData.background_image} alt="" className="ring-1 ring-black/50" />
-            </div>
-            <h1 className="text-white text-3xl font-bold mb-2">
-              {gameData.name}
-            </h1>
-          
-            <div>
-              <Rating
-                name="half-rating"
-                value={gameData.rating}
-                precision={0.5}
-                className="!text-3xl !text-accent [&_.MuiRating-iconEmpty]:text-zinc-500"
-                readOnly
+          <div className="bg-zinc-900/70 border border-zinc-800">
+            <div className="flex items-center ">
+              <img
+                src={gameData.background_image}
+                alt=""
+                className="ring-1 ring-black/50"
               />
             </div>
-            <div>
-              <button
-                className="rounded-lg text-gray-900 w-44 py-2 font-medium text-sm shrink-0
-            bg-accent
+            <div className="flex flex-col gap-3 p-4">
+              <h1 className="text-white text-3xl font-bold">{gameData.name}</h1>
+
+              <div className="flex items-center">
+                <Rating 
+                  name="half-rating"
+                  value={gameData.rating}
+                  precision={0.5}
+                  className="!text-3xl !text-accent [&_.MuiRating-iconEmpty]:text-zinc-500"
+                  readOnly
+                />
+                <span className="text-zinc-400">{gameData.rating?.toFixed(1)}</span>
+              </div>
+              <div>
+                <button
+                  className="rounded-lg text-zinc-900  py-2 font-medium text-sm shrink-0
+            bg-accent w-full
             "
-                onClick={() =>
-                  isSaved
-                    ? removeFromWishList(gameData)
-                    : addToWishList(gameData)
-                }
-              >
-                {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
-              </button>
+                  onClick={() =>
+                    isSaved
+                      ? removeFromWishList(gameData)
+                      : addToWishList(gameData)
+                  }
+                >
+                  {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
+                </button>
+              </div>
+              <p className="text-zinc-200 text-xs">
+                <span className="text-zinc-400 font-medium">Stores: </span>{" "}
+                {gameData.stores?.map((s) => s.store.name).join(", ")}
+              </p>
+              <p className="text-gray-200 text-xs">
+                <span className="text-zinc-400 text-xs font-medium">
+                  Genre:{" "}
+                </span>
+                {gameData.genres?.map((genre) => genre.name).join(", ")}
+              </p>
+              <p className="text-zinc-200 text-xs">
+                <span className="text-zinc-400 text-xs font-medium">
+                  Platforms:{" "}
+                </span>{" "}
+                {gameData.platforms
+                  ?.map((platform) => platform.platform.name)
+                  .join(", ")}
+              </p>
+              <p className="text-zinc-200 text-xs">
+                <span className="text-zinc-400 font-medium">Playtime: </span>
+                {gameData.playtime} hours
+              </p>
             </div>
-                <p className="text-gray-200 text-xs py-2">
-              <span className="text-gray-400 font-medium">Stores: </span>{" "}
-              {gameData.stores?.map((s) => s.store.name).join(", ")}
-            </p>
-            <p className="text-gray-200 text-xs pb-2">
-              <span className="text-gray-400 text-xs font-medium">Genre: </span>
-              {gameData.genres?.map((genre) => genre.name).join(", ")}
-            </p>
-            <p className="text-gray-200 text-xs pb-2">
-              <span className="text-gray-400 text-xs font-medium">
-                Platforms:{" "}
-              </span>{" "}
-              {gameData.platforms
-                ?.map((platform) => platform.platform.name)
-                .join(", ")}
-            </p>
-            <p className="text-gray-200 text-xs pb-2">
-              <span className="text-gray-400 font-medium">Playtime: </span>
-              {gameData.playtime} hours
-            </p>
           </div>
         </div>
       </div>
