@@ -67,9 +67,10 @@ export default function GameDetails() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-zinc-950"></div>
 
       <div className=" relative max-w-5xl px-4 mt-4 z-10 mx-auto">
-        <div className="grid grid-cols-[1fr_20rem] gap-4 items-start">
+        <div className="grid grid-cols-[1fr_20rem] gap-4 items-start"> {/* 1fr takes up remaining space, 20rem = 320px on the right*/}
           {/* column 1: cover */}
-          <div className="min-w-0">
+          
+          <div>
             <img
               src={mainImage}
               alt={gameData.name}
@@ -81,12 +82,12 @@ export default function GameDetails() {
                   key={shot.id}
                   src={shot.image}
                   alt="game screenshots"
-                  className={`w-1/5 aspect-video object-cover cursor-pointer hover:opacity-80 shrink-0 ${selectedIndex === index ? "border border-white" : "border-none"}`}
+                  className={`w-1/5 aspect-video object-cover cursor-pointer hover:opacity-80 shrink-0 ${selectedIndex === index ? "border border-white" : "border-none opacity-50"}`}
                   onClick={(e) => {
                     setSelectedIndex(index);
                     e.target.scrollIntoView({
                       behavior: "smooth",
-                      block: "nearest",
+                      block: "nearest", // nearest = dont jump the page when scrolling
                     });
                   }}
                 />
@@ -139,7 +140,7 @@ export default function GameDetails() {
                       : addToWishList(gameData)
                   }
                 >
-                  {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
+                  {isSaved ? "Remove from Wishlist"  : "Add to Wishlist"}
                 </button>
               </div>
               <p className="text-zinc-200 text-xs">
