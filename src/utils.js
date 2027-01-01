@@ -1,6 +1,6 @@
 export const NavItems = [
   { name: "Home", href: "/" },
-  { name: "Library", href: "/library" },
+  //{ name: "Library", href: "/library" },
   { name: "Wishlist", href: "/wishlist" },
 ];
 export function navClasses(isActive) {

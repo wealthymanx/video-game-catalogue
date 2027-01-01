@@ -8,7 +8,7 @@ export default function Header() {
   };
 
   return (
-    <header className="flex w-full z-10 px-6 py-3 bg-slate-950 items-center border-b-2 border-gray-900 sticky top-0">
+    <header className="flex w-full z-50 px-6 py-3 bg-zinc-950 items-center border-b-2 border-zinc-800 sticky top-0">
       <h1
         className="text-left flex-1 text-2xl text-white font-bold hover:text-accent cursor-pointer"
         onClick={homeClick}
