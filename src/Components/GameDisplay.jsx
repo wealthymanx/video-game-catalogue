@@ -13,7 +13,7 @@ const GameDisplay = ({ games }) => {
       selectedGenre === "all" ||
       game.genres?.some((genre) => genre.name === selectedGenre),
   );
-  
+
   const genreOptions = [
     ...new Set(
       games?.flatMap((game) => game.genres).map((genre) => genre.name),
@@ -22,11 +22,11 @@ const GameDisplay = ({ games }) => {
 
   return (
     <div>
-      <div className="pl-4 mb-2 pt-2">
+      <div className="mb-2 pl-4 pt-2">
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="p-1 text-white text-sm bg-zinc-950 rounded-lg border-2 border-zinc-800 focus:outline-none focus:border-accent/90"
+          className="rounded-lg border-2 border-zinc-800 bg-zinc-950 p-1 text-sm text-white focus:border-accent/90 focus:outline-none"
         >
           <option value="popular" hidden>
             Sort by
@@ -40,7 +40,7 @@ const GameDisplay = ({ games }) => {
         <select
           value={selectedGenre}
           onChange={(e) => setSelectedGenre(e.target.value)}
-          className="p-1 text-white text-sm bg-zinc-950 rounded-lg border-2 border-zinc-800 focus:outline-none focus:border-accent/90"
+          className="rounded-lg border-2 border-zinc-800 bg-zinc-950 p-1 text-sm text-white focus:border-accent/90 focus:outline-none"
         >
           <option value="all">All genres</option>
           {genreOptions.map((genre) => (
@@ -50,7 +50,7 @@ const GameDisplay = ({ games }) => {
           ))}
         </select>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 w-full px-4 max-w-[2000px]">
+      <div className="grid w-full max-w-[2000px] gap-4 px-4 md:grid-cols-2 lg:grid-cols-5">
         {games
           ? filteredGames.map((game) => (
               <GameCard key={game.id} gameData={game} />

@@ -5,13 +5,12 @@ export const WishListContext = createContext(null);
 
 export function WishlistProvider({ children }) {
   const [wishList, setWishlist] = useState(() => {
-     const data = localStorage.getItem("wishlist");  
+    const data = localStorage.getItem("wishlist");
     if (data !== null) {
       return JSON.parse(data);
     }
     return [];
   });
-
 
   useEffect(() => {
     localStorage.setItem("wishlist", JSON.stringify(wishList));

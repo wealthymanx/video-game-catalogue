@@ -3,7 +3,7 @@ import { NavItems, navClasses } from "../utils";
 
 export default function SideNav() {
   return (
-    <nav className="flex flex-col bg-zinc-950 border-r-2 border-zinc-800 w-56 shrink-0 text-sm  font-medium border-b sticky top-[68.8px] h-[calc(100vh-68.8px)]">
+    <nav className="sticky top-[68.8px] flex h-[calc(100vh-68.8px)] w-56 shrink-0 flex-col border-b border-r-2 border-zinc-800 bg-zinc-950 text-sm font-medium">
       {NavItems.map((item) => (
         <NavLink
           key={item.name}

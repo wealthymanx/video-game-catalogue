@@ -8,9 +8,9 @@ const SearchBar = () => {
 
   useEffect(() => {
     if (query === "") {
-      setSearchResults([])
+      setSearchResults([]);
       return;
-    } 
+    }
     const fetchGames = async () => {
       try {
         const response = await fetch(
@@ -50,18 +50,18 @@ const SearchBar = () => {
         type="search"
         placeholder="Search the catalogue"
         aria-label="Search"
-        className="p-2 text-gray-200 bg-zinc-900 border-2 border-zinc-800 w-full rounded-md focus:outline-none focus:border-2 focus:border-accent/90 placeholder:text-gray-400 placeholder:italic"
+        className="w-full rounded-md border-2 border-zinc-800 bg-zinc-900 p-2 text-gray-200 placeholder:italic placeholder:text-gray-400 focus:border-2 focus:border-accent/90 focus:outline-none"
         value={query}
         onChange={(e) => handleChange(e.target.value)}
       />
 
       {dropDown && (
-        <div className="absolute top-full left-0 z-20 border rounded w-full border-black bg-zinc-900 text-white">
+        <div className="absolute left-0 top-full z-20 w-full rounded border border-black bg-zinc-900 text-white">
           {searchResults.map((game) => (
             <Fragment key={game.id}>
               {" "}
               <div
-                className="hover:bg-gray-400 cursor-pointer flex items-center gap-3 p-2"
+                className="flex cursor-pointer items-center gap-3 p-2 hover:bg-gray-400"
                 onClick={() => {
                   handleDropClick(game);
                 }}

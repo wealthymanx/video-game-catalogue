@@ -8,15 +8,18 @@ export default function Header() {
   };
 
   return (
-    <header className="flex w-full z-50 px-6 py-3 bg-zinc-950 items-center border-b-2 border-zinc-800 sticky top-0">
+    <header className="sticky top-0 z-50 flex w-full items-center border-b-2 border-zinc-800 bg-zinc-950 px-6 py-3">
       <h1
-        className="text-left flex-1 text-2xl text-white font-bold hover:text-accent cursor-pointer"
+        className="flex-1 cursor-pointer text-left text-2xl font-bold text-white hover:text-accent"
         onClick={homeClick}
       >
         Game Catalogue
       </h1>
       <SearchBar />
-      <div className="flex-1"></div>
+
+      <div className="flex-1 text-right">
+        <button className="text-white hover:text-accent">Sign In</button>
+      </div>
     </header>
   );
 }
