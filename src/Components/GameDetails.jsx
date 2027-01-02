@@ -49,7 +49,7 @@ export default function GameDetails() {
   }, [slug]);
 
   if (loading) {
-    return <p className="text-accent text-md">Loading data</p>;
+    return <p className="text-md text-accent">Loading data</p>;
   }
 
   const isSaved = wishList.some((savedGame) => gameData.id === savedGame.id);
@@ -58,31 +58,32 @@ export default function GameDetails() {
     screenshots[selectedIndex]?.image ?? gameData.background_image;
 
   return (
-    <div className="relative overflow-hidden flex-1">
+    <div className="relative flex-1 overflow-hidden">
       <img
         src={gameData.background_image}
         alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-60 blur-sm"
+        className="absolute inset-0 h-full w-full object-cover opacity-60 blur-sm"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-zinc-950"></div>
 
-      <div className=" relative max-w-5xl px-4 mt-4 z-10 mx-auto">
-        <div className="grid grid-cols-[1fr_20rem] gap-4 items-start"> {/* 1fr takes up remaining space, 20rem = 320px on the right*/}
+      <div className="relative z-10 mx-auto mt-4 max-w-5xl px-4">
+        <div className="grid grid-cols-[1fr_20rem] items-start gap-4">
+          {" "}
+          {/* 1fr takes up remaining space, 20rem = 320px on the right*/}
           {/* column 1: cover */}
-          
           <div>
             <img
               src={mainImage}
               alt={gameData.name}
-              className="aspect-video object-cover shadow-3xl ring-1 ring-black/50"
+              className="shadow-3xl aspect-video object-cover ring-1 ring-black/50"
             />
-            <div className="flex overflow-x-auto gap-2 mt-2 thumb-strip pb-2">
+            <div className="thumb-strip mt-2 flex gap-2 overflow-x-auto pb-2">
               {screenshots.map((shot, index) => (
                 <img
                   key={shot.id}
                   src={shot.image}
                   alt="game screenshots"
-                  className={`w-1/5 aspect-video object-cover cursor-pointer hover:opacity-80 shrink-0 ${selectedIndex === index ? "border border-white" : "border-none opacity-50"}`}
+                  className={`aspect-video w-1/5 shrink-0 cursor-pointer object-cover hover:opacity-80 ${selectedIndex === index ? "border border-white" : "border-none opacity-50"}`}
                   onClick={(e) => {
                     setSelectedIndex(index);
                     e.target.scrollIntoView({
@@ -94,13 +95,13 @@ export default function GameDetails() {
               ))}
             </div>
             <p
-              className={`text-zinc-300 mt-4 text-xs ${expanded ? "" : "line-clamp-5"}`}
+              className={`mt-4 text-xs text-zinc-300 ${expanded ? "" : "line-clamp-5"}`}
             >
               {englishDescription}
             </p>
             {englishDescription && (
               <button
-                className="text-accent text-xs hover:underline pb-4"
+                className="pb-4 text-xs text-accent hover:underline"
                 onClick={() => setExpanded(!expanded)}
               >
                 {expanded ? "Show less" : "Read more"}
@@ -108,8 +109,8 @@ export default function GameDetails() {
             )}
           </div>
           {/* column 2: info */}
-          <div className="bg-zinc-900/70 border border-zinc-800">
-            <div className="flex items-center ">
+          <div className="border border-zinc-800 bg-zinc-900/70">
+            <div className="flex items-center">
               <img
                 src={gameData.background_image}
                 alt=""
@@ -117,52 +118,52 @@ export default function GameDetails() {
               />
             </div>
             <div className="flex flex-col gap-3 p-4">
-              <h1 className="text-white text-3xl font-bold">{gameData.name}</h1>
+              <h1 className="text-3xl font-bold text-white">{gameData.name}</h1>
 
               <div className="flex items-center">
-                <Rating 
+                <Rating
                   name="half-rating"
                   value={gameData.rating}
                   precision={0.5}
                   className="!text-3xl !text-accent [&_.MuiRating-iconEmpty]:text-zinc-500"
                   readOnly
                 />
-                <span className="text-zinc-400">{gameData.rating?.toFixed(1)}</span>
+                <span className="text-zinc-400">
+                  {gameData.rating?.toFixed(1)}
+                </span>
               </div>
               <div>
                 <button
-                  className="rounded-lg text-zinc-900  py-2 font-medium text-sm shrink-0
-            bg-accent w-full
-            "
+                  className="w-full shrink-0 rounded-lg bg-accent py-2 text-sm font-medium text-zinc-900"
                   onClick={() =>
                     isSaved
                       ? removeFromWishList(gameData)
                       : addToWishList(gameData)
                   }
                 >
-                  {isSaved ? "Remove from Wishlist"  : "Add to Wishlist"}
+                  {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
                 </button>
               </div>
-              <p className="text-zinc-200 text-xs">
-                <span className="text-zinc-400 font-medium">Stores: </span>{" "}
+              <p className="text-xs text-zinc-200">
+                <span className="font-medium text-zinc-400">Stores: </span>{" "}
                 {gameData.stores?.map((s) => s.store.name).join(", ")}
               </p>
-              <p className="text-gray-200 text-xs">
-                <span className="text-zinc-400 text-xs font-medium">
+              <p className="text-xs text-gray-200">
+                <span className="text-xs font-medium text-zinc-400">
                   Genre:{" "}
                 </span>
                 {gameData.genres?.map((genre) => genre.name).join(", ")}
               </p>
-              <p className="text-zinc-200 text-xs">
-                <span className="text-zinc-400 text-xs font-medium">
+              <p className="text-xs text-zinc-200">
+                <span className="text-xs font-medium text-zinc-400">
                   Platforms:{" "}
                 </span>{" "}
                 {gameData.platforms
                   ?.map((platform) => platform.platform.name)
                   .join(", ")}
               </p>
-              <p className="text-zinc-200 text-xs">
-                <span className="text-zinc-400 font-medium">Playtime: </span>
+              <p className="text-xs text-zinc-200">
+                <span className="font-medium text-zinc-400">Playtime: </span>
                 {gameData.playtime} hours
               </p>
             </div>

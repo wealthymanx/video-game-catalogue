@@ -30,4 +30,3 @@ root.render(
     <RouterProvider router={router} />
   </WishlistProvider>,
 );
-
